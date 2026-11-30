@@ -17,7 +17,7 @@ Magma Descent è un incrementale attivo in 3D prima persona: il giocatore svuota
 
 | # | System Name | Category | Priority | Status | Design Doc | Depends On |
 |---|-------------|----------|----------|--------|------------|------------|
-| 1 | Game Data Config (inferred) | Core | MVP | Not Started | — | — |
+| 1 | Game Data Config (inferred) | Core | MVP | Designed | design/gdd/game-data-config.md | — |
 | 2 | Player Controller (prima persona) | Core | MVP | Not Started | — | — |
 | 3 | Run Clock e scadenza | Core | MVP | Not Started | — | — |
 | 4 | Volcano World e zone di profondità | Core | MVP | Not Started | — | Game Data Config |
@@ -158,10 +158,10 @@ Magma Descent è un incrementale attivo in 3D prima persona: il giocatore svuota
 | Metric | Count |
 |--------|-------|
 | Total systems identified | 20 |
-| Design docs started | 0 |
+| Design docs started | 1 |
 | Design docs reviewed | 0 |
 | Design docs approved | 0 |
-| MVP systems designed | 0/12 |
+| MVP systems designed | 1/12 |
 | Vertical Slice systems designed | 0/5 |
 
 ---
