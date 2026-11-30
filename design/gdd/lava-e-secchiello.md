@@ -71,7 +71,7 @@ Gli altri sistemi non hanno ancora un GDD: le interfacce sono provvisorie.
 
 **load_ratio** = `carried_units / bucket_capacity` (range 0–1).
 
-**carried_value** = `Σ unità_s × lava_richness_s` per ogni strato s da cui viene la lava nel secchio. **Example:** 6 unità dallo strato 1 e 4 dallo strato 2: 6×1,0 + 4×2,0 = 14.
+**carried_value** = `Σ unità_s × lava_richness_s` per ogni strato s da cui viene la lava nel secchio. **Example:** 6 unità dallo strato 1 e 4 dallo strato 2: 6×1,0 + 4×2,5 = 16.
 
 **trips_to_empty** = `lava_total / bucket_capacity`. **Example:** 24.000 / 10 = 2.400 viaggi. A mano, con un viaggio medio di 100 s, sarebbero 240.000 s contro i 16.200 s della run: servono capacità, velocità e macchine (vedi Open Questions).
 
@@ -115,7 +115,7 @@ Gli altri sistemi non hanno ancora un GDD: le interfacce sono provvisorie.
 - **GIVEN** (passo fisico fisso a 60 Hz) una pozza con 1.000 unità e il secchio vuoto di 10 unità, **WHEN** si tiene premuto `action_primary` per 120 passi, **THEN** il secchio contiene 10 unità e la pozza 990 (`carried_units` è intero: il resto frazionario del passo si accumula e non si perde).
 - **GIVEN** una pozza con 3 unità e il secchio vuoto, **WHEN** si tiene premuto finché si ferma, **THEN** il secchio contiene 3 unità e la pozza è esaurita.
 - **GIVEN** una pozza esaurita, **WHEN** si preme `action_primary` vicino, **THEN** il secchio non cambia.
-- **GIVEN** il secchio a 6 unità dello strato 1 e 4 dello strato 2, **WHEN** si legge `carried_value`, **THEN** vale 14.
+- **GIVEN** il secchio a 6 unità dello strato 1 e 4 dello strato 2, **WHEN** si legge `carried_value`, **THEN** vale 16.
 - **GIVEN** `carried_units` 10 e `bucket_capacity` 10, **WHEN** il Player Controller legge `load_ratio`, **THEN** vale 1,0.
 - **GIVEN** il personaggio con il secchio pieno che cade sotto la quota minima, **WHEN** riappare, **THEN** il secchio contiene ancora 10 unità.
 - **GIVEN** tutte le pozze esaurite e il secchio vuoto dopo una consegna, **WHEN** si legge `lava_remaining`, **THEN** vale 0 ed è emesso `volcano_emptied` una sola volta.

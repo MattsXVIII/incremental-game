@@ -85,7 +85,7 @@ Consegna non definisce numeri di gioco. Il registro è una somma: `delivered_uni
 ## Acceptance Criteria
 
 - **GIVEN** il secchio con 10 unità dello strato 1, **WHEN** il giocatore preme `interact` al carro, **THEN** `delivery_completed(10, 10)` è emesso una volta e il secchio è vuoto.
-- **GIVEN** il secchio con 6 unità dello strato 1 e 4 dello strato 2, **WHEN** si consegna, **THEN** il valore è 14 e `delivered_units_total` è 10.
+- **GIVEN** il secchio con 6 unità dello strato 1 e 4 dello strato 2, **WHEN** si consegna, **THEN** il valore è 16 e `delivered_units_total` è 10.
 - **GIVEN** il secchio vuoto, **WHEN** si preme `interact` al carro, **THEN** non è emesso alcun evento e il registro non cambia.
 - **GIVEN** due pressioni di `interact` nello stesso passo fisico con il secchio pieno, **WHEN** il passo è eseguito, **THEN** `delivery_count` aumenta di 1.
 - **GIVEN** l'ultima lava consegnata, **WHEN** la consegna termina, **THEN** `delivery_completed` precede `volcano_emptied`.
