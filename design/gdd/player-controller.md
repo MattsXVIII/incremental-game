@@ -125,7 +125,7 @@ I sistemi sopra non hanno ancora un GDD: le interfacce sono provvisorie.
 | Variable | Type | Range | Source | Description |
 |----------|------|-------|--------|-------------|
 | climb_speed | float (m/s) | 0.5–4.0 | data file | Base (partenza: 1.8) |
-| climb_bonus | float | 0.0–3.0 | calcolata (Strumenti e Negozio, Macchine) | Bonus, per esempio la carrucola |
+| climb_bonus | float | 0.0–3.0 | calcolata (Strumenti e Negozio, Macchine) | Bonus degli strumenti (guanti); la carrucola non passa di qui, vedi Macchine |
 
 **Example:** 1.8 × (1 + 0.6) × 0.7 = 2.02 m/s.
 

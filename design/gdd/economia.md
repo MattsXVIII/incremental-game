@@ -27,11 +27,11 @@ Parti con poche monete e ogni consegna sembra un passo vero. Poi il secchio più
 2. **Guadagno.** A ogni `delivery_completed(units, value)`: `coins += round(value × coin_per_value)`. Economia emette `coins_changed(saldo, variazione)`.
 3. **Acquisto.** Il negozio chiede `try_purchase(item_id, prezzo)`. Se `coins ≥ prezzo`, il saldo scende di `prezzo`, l'acquisto è confermato e Economia emette `purchase_completed(item_id, prezzo)`. Altrimenti non succede nulla e il negozio mostra "mancano N monete".
 4. **Prezzo dei livelli.** Per uno strumento con `base_price` e `growth`: `price(n) = round(base_price × growth^(n − 1))`, con n = livello da comprare (1 = primo acquisto). `base_price` e `growth` stanno nel record dello strumento (Strumenti e Negozio); `growth` ha un predefinito `price_growth_default` (1,6) se omesso.
-5. **Prezzo degli accessi.** Ogni accesso (`access_rope_2..4`) ha un prezzo fisso nel suo record in `shop_tools.json`. Obiettivi di partenza (provvisori): 150, 1.200, 6.000 monete.
+5. **Prezzo degli accessi.** Ogni accesso (`access_rope_2..4`) ha un prezzo fisso nel suo record in `shop_tools.json`. Obiettivi di partenza (provvisori, con `coin_per_value` 0,5): 225, 1.800, 9.000 monete.
 6. **Nessun rimborso e nessuna vendita.** Gli acquisti non si annullano nella run.
 7. **Riavvio.** A inizio di ogni run `coins = starting_coins`. I bonus permanenti (Meta-progressione) possono modificare `starting_coins` o `coin_per_value`.
-8. **Valore della lava.** Il valore di ogni unità lo decide la ricchezza dello strato (Lava e Secchiello): 1; 2,5; 5,5; 11. Con `coin_per_value` 1 una unità dello strato 1 vale 1 moneta.
-9. **Dati.** `assets/data/economy.json`: `data_version` (int ≥1, 1), `coin_per_value` (float 0,1–10, 1,0), `starting_coins` (int 0–1000, 0), `price_growth_default` (float 1,05–3,0, 1,6).
+8. **Valore della lava.** Il valore di ogni unità lo decide la ricchezza dello strato (Lava e Secchiello): 1; 2,5; 5,5; 11. Con `coin_per_value` 1 una unità dello strato 1 vale 1 moneta; con il predefinito 0,5 ne vale 0,5 (le monete sono più rare, decisione di Teo 2026-11-30).
+9. **Dati.** `assets/data/economy.json`: `data_version` (int ≥1, 1), `coin_per_value` (float 0,1–10, 0,5), `starting_coins` (int 0–1000, 0), `price_growth_default` (float 1,05–3,0, 1,6).
 
 ### States and Transitions
 
@@ -90,10 +90,10 @@ Strumenti e Negozio, HUD, Esito run, Meta-progressione e Salvataggio non hanno a
 
 | Chiave | Tipo | Intervallo | Predefinito | Effetto |
 |--------|------|-----------|-------------|---------|
-| `coin_per_value` | float | 0,1–10 | 1,0 | Quanto vale la lava in monete (scala tutta l'economia) |
+| `coin_per_value` | float | 0,1–10 | 0,5 | Quanto vale la lava in monete (scala tutta l'economia) |
 | `starting_coins` | int | 0–1000 | 0 | Monete a inizio run |
 | `price_growth_default` | float | 1,05–3,0 | 1,6 | Ripidità dei prezzi dei livelli |
-| prezzi degli accessi | int | 10–1.000.000 | 150 / 1.200 / 6.000 | Ritmo con cui si aprono gli strati (in `shop_tools.json`) |
+| prezzi degli accessi | int | 10–1.000.000 | 225 / 1.800 / 9.000 | Ritmo con cui si aprono gli strati (in `shop_tools.json`) |
 
 Il prezzo massimo di qualsiasi acquisto è 10.000.000 monete (controllato da Game Data Config).
 
@@ -115,4 +115,5 @@ Il prezzo massimo di qualsiasi acquisto è 10.000.000 monete (controllato da Gam
 - **Ritmo reale.** Prima corda dopo circa 11 minuti reali, ultima corda con 6.000 monete: da verificare con una simulazione e il prototipo 3D. Se i tempi sono troppo lunghi o corti si agisce su `coin_per_value` e sui prezzi, non sulla lava.
 - **Prezzi degli strumenti.** `base_price` e livelli di ogni strumento sono di Strumenti e Negozio; qui servono solo la curva e gli obiettivi di ritmo.
 - **Meta-progressione.** Come i bonus permanenti cambiano `starting_coins` e `coin_per_value` (Meta-progressione, vertical slice).
+- **Aggiornamento 2026-11-30.** `coin_per_value` è sceso a 0,5 e il catalogo è stato allargato (vedi Strumenti e Negozio): lava totale 64.000 monete contro circa 23.000 di catalogo. Gli esempi con `coin_per_value` 1,0 restano validi come esempi di formula; gli obiettivi di ritmo vanno rifatti con la simulazione.
 - **Monete in eccesso.** Con 128.000 monete totali e una run che deve svuotare tutto, il giocatore a fine run potrebbe avere monete inutili: valutare un sink (strumenti costosi di fine run) in Strumenti e Negozio.

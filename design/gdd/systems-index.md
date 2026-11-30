@@ -25,9 +25,9 @@ Magma Descent è un incrementale attivo in 3D prima persona: il giocatore svuota
 | 6 | Discesa e Traversata | Gameplay | MVP | Designed | design/gdd/discesa-e-traversata.md | Player Controller, Volcano World |
 | 7 | Consegna (carro) | Economy | MVP | Designed | design/gdd/consegna-carro.md | Lava e Secchiello |
 | 8 | Economia | Economy | MVP | Designed | design/gdd/economia.md | Game Data Config, Consegna |
-| 9 | Strumenti e Negozio | Progression | MVP | Not Started | — | Player Controller, Lava e Secchiello, Discesa e Traversata, Economia |
+| 9 | Strumenti e Negozio | Progression | MVP | Designed | design/gdd/strumenti-e-negozio.md | Player Controller, Lava e Secchiello, Discesa e Traversata, Economia |
 | 10 | Esito run e riavvio | Core | MVP | Not Started | — | Run Clock, Lava e Secchiello |
-| 11 | Macchine (carrucola, pompa, carrello) | Gameplay | Vertical Slice | Not Started | — | Strumenti e Negozio, Economia |
+| 11 | Macchine (carrucola, pompa, carrello) | Gameplay | MVP (carrucola, verricello) | Designed | design/gdd/macchine.md | Strumenti e Negozio, Economia |
 | 12 | Meta-progressione (bonus permanenti) | Progression | Vertical Slice | Not Started | — | Esito run, Economia |
 | 13 | Salvataggio e ripresa run (inferred) | Persistence | Vertical Slice | Not Started | — | Run Clock, Economia, Strumenti e Negozio, Esito run |
 | 14 | HUD | UI | MVP | Not Started | — | Run Clock, Lava e Secchiello, Economia, Discesa e Traversata |

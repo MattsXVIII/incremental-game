@@ -27,7 +27,7 @@ Il momento in cui scatta: arrivi in cima stremato col secchio pieno, premi, e ve
 2. **Consegnare.** Vicino al carro (entro `interact_range` del Player Controller), `interact` chiama `deliver_all()` di Lava e Secchiello. È istantaneo per le regole del gioco; l'animazione (`deliver_anim_s`) non blocca il movimento.
 3. **Solo secchio non vuoto.** Con `carried_units` = 0, `interact` al carro non fa nulla (nessun evento, solo un breve feedback di Audio/Visual).
 4. **Sempre tutto.** Si consegna l'intero contenuto: nessuna consegna parziale, nessun mantenere lava nel secchio.
-5. **Evento.** Dopo `deliver_all()` Consegna emette `delivery_completed(units, value)` una sola volta; Economia lo ascolta e accredita le monete.
+5. **Evento.** Dopo `deliver_all()` (o dopo `deliver_from_machine(units, value)` chiamata da Macchine all'arrivo della cassa della carrucola, con le stesse regole di registro) Consegna emette `delivery_completed(units, value)` una sola volta; Economia lo ascolta e accredita le monete.
 6. **Registro.** `delivery_count`, `delivered_units_total`, `delivered_value_total` (solo lettura per gli altri sistemi; letti da HUD, Esito run e Salvataggio).
 7. **Nessun limite.** Non c'è un tetto di consegne né un tempo di attesa.
 8. **Priorità di `interact`.** Se carro e corda sono nel mirino, vince il più vicino al mirino (Player Controller regola 12).
