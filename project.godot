@@ -1,0 +1,12 @@
+config_version=5
+
+; run/main_scene is unset: no scene exists yet. /dev-story or the user sets it once one does.
+
+[application]
+
+config/name="Magma Descent"
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
