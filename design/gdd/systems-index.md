@@ -19,7 +19,7 @@ Magma Descent è un incrementale attivo in 3D prima persona: il giocatore svuota
 |---|-------------|----------|----------|--------|------------|------------|
 | 1 | Game Data Config (inferred) | Core | MVP | Designed | design/gdd/game-data-config.md | — |
 | 2 | Player Controller (prima persona) | Core | MVP | Designed | design/gdd/player-controller.md | Game Data Config |
-| 3 | Run Clock e scadenza | Core | MVP | Not Started | — | — |
+| 3 | Run Clock e scadenza | Core | MVP | Designed | design/gdd/run-clock.md | Game Data Config |
 | 4 | Volcano World e zone di profondità | Core | MVP | Not Started | — | Game Data Config |
 | 5 | Lava e Secchiello | Gameplay | MVP | Not Started | — | Game Data Config, Player Controller, Volcano World |
 | 6 | Discesa e Traversata | Gameplay | MVP | Not Started | — | Player Controller, Volcano World |
@@ -75,7 +75,7 @@ Magma Descent è un incrementale attivo in 3D prima persona: il giocatore svuota
 
 1. Game Data Config — tutti i numeri (strati, costi, strumenti) in file esterni, richiesto dagli standard del progetto.
 2. Player Controller — movimento e camera in prima persona, base di ogni interazione (depends on: Game Data Config per i propri valori).
-3. Run Clock e scadenza — i 90 giorni e il conto alla rovescia, base della pressione leggibile.
+3. Run Clock e scadenza — i 90 giorni e il conto alla rovescia, base della pressione leggibile (depends on: Game Data Config per i propri valori).
 
 ### Core Layer (depends on foundation)
 
@@ -158,10 +158,10 @@ Magma Descent è un incrementale attivo in 3D prima persona: il giocatore svuota
 | Metric | Count |
 |--------|-------|
 | Total systems identified | 20 |
-| Design docs started | 2 |
+| Design docs started | 3 |
 | Design docs reviewed | 0 |
 | Design docs approved | 0 |
-| MVP systems designed | 2/12 |
+| MVP systems designed | 3/12 |
 | Vertical Slice systems designed | 0/5 |
 
 ---
