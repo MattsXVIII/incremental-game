@@ -24,7 +24,7 @@ Game Data Config è un livello di dati interno: all'avvio carica tutti i file `.
 1. **Posizione e nomi.** Tutti i dati di gioco stanno in `assets/data/` come file JSON con nome `[sistema]_[nome].json`, minuscolo con underscore. Nessun valore di gioco è scritto nel codice, tranne le costanti tecniche che non servono al bilanciamento (per esempio una dimensione di buffer).
 2. **Chiavi.** Le chiavi dentro i file sono in `snake_case`.
 3. **Busta comune.** Ogni file ha al livello superiore una chiave intera `data_version` (parte da 1 e aumenta a ogni cambio incompatibile di schema) e il suo contenuto. Una tabella è una lista di record e ogni record ha un `id` testuale unico, in `snake_case`.
-4. **Proprietà dello schema.** Il sistema che possiede un file ne documenta nel proprio GDD le chiavi, i tipi, gli intervalli minimo e massimo e i valori predefiniti. Game Data Config applica quello schema; non lo inventa.
+4. **Proprietà dello schema.** Il sistema che possiede un file ne documenta nel proprio GDD le chiavi, i tipi, gli intervalli minimo e massimo e i valori predefiniti. Game Data Config applica quello schema; non lo inventa. Lo schema può dichiarare anche **vincoli tra chiavi dello stesso file** (per esempio `jump_cost ≤ stamina_max`): un vincolo violato è trattato come un valore fuori intervallo (regole 7 e 8).
 5. **Caricamento all'avvio.** All'avvio legge tutti i file della cartella, controlla la validità del JSON, la busta e lo schema, e solo dopo il caricamento completo senza errori il gioco può iniziare.
 6. **Sola lettura.** I dati sono immutabili a runtime. Gli altri sistemi li leggono tramite il punto di accesso (valore per chiave, tabella intera, record per `id`) e non li modificano mai. I valori che cambiano durante la run (monete, lava rimasta) vivono negli stati dei sistemi, non nei file.
 7. **Errori in debug.** Nelle build di debug, un file mancante, un JSON non valido, una chiave obbligatoria assente, un valore fuori intervallo, un `id` duplicato o un riferimento a un `id` inesistente ferma l'avvio con un messaggio che indica file, chiave e problema.
@@ -100,6 +100,7 @@ Questo sistema non definisce regole numeriche (nessuna formula): i criteri vengo
 - **GIVEN** un record che cita un `id` inesistente, **WHEN** i dati vengono caricati, **THEN** viene segnalato come errore di riferimento con file e `id`.
 - **GIVEN** una build di debug in esecuzione, **WHEN** si cambia un valore valido in un file e si preme F9, **THEN** il nuovo valore è in uso senza riavviare.
 - **GIVEN** una build di debug in esecuzione, **WHEN** si introduce un errore in un file e si preme F9, **THEN** gli errori sono mostrati e i dati precedenti restano in uso.
+- **GIVEN** uno schema con vincolo tra chiavi (per esempio `jump_cost ≤ stamina_max`) e valori che lo violano, **WHEN** i dati vengono caricati, **THEN** in debug l'avvio si ferma con file e chiavi nel messaggio e in release si usano i valori predefiniti con errore nel log.
 - **GIVEN** una chiave non prevista da uno schema, **WHEN** i dati vengono caricati, **THEN** il log contiene un avviso e la chiave è ignorata.
 
 ## Open Questions
