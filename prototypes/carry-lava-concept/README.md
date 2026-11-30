@@ -8,6 +8,6 @@
 
 **How to run:** Godot 4.7.2, Project Manager > Import > `project.godot` in questa cartella, F5. Frecce o WASD per muoverti e scendere nel pozzo (a destra), SPAZIO tenuto a uno strato di lava per riempire il secchio, torna al carro (a sinistra) per consegnare; ai tasti 1-5 compri al carro.
 
-**Status:** in-progress. Numeri di partenza stimati a mano e mai provati: tutti da bilanciare (costanti in cima a `main.gd`).
+**Status:** concluded (2026-11-30) as a 2D concept test. Numeri mai bilanciati (costanti in cima a `main.gd`).
 
-**Findings:** da compilare dopo il playtest.
+**Findings:** PROCEED sul loop attivo (il giocatore fa tutto: porta il secchiello, scende nel vulcano per lava piu' ricca, consegna, compra strumenti; le macchine solo facilitano). Feedback dell'utente: "deve essere una cosa cosi", ma in 3D. Il codice 2D non migra: la produzione si riscrive in 3D. Bilanciamento e durata della run (4-5 ore) ancora da provare.
