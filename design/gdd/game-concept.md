@@ -1,13 +1,13 @@
-# Game Concept: Magma Descent (working title)
+# Game Concept: Magma Descent (titolo di lavoro, da rivedere)
 
-*Created: 2026-11-30*
+*Created: 2026-11-30 (riscritto dopo il PIVOT del prototipo lava-flow)*
 *Status: Draft*
 
 ---
 
 ## Elevator Pitch
 
-> Un incrementale rilassante in cui scendi nel vulcano strato dopo strato: in ogni strato disegni i canali di lava che alimentano forge e macchine, parti con poco e costruisci tutto da zero, finché la rete funziona da sola e tu la guardi scorrere.
+> Un vulcano sta per eruttare: hai 90 giorni di gioco (4-5 ore reali) per svuotarlo e salvare il pianeta. Parti con un secchiello e arrivi a macchine enormi, partita dopo partita, ripartendo ogni volta da zero ma più forte.
 
 ---
 
@@ -15,26 +15,26 @@
 
 | Aspect | Detail |
 | ---- | ---- |
-| **Genre** | Incrementale / automation-builder, chill |
+| **Genre** | Incrementale a run con scadenza, chill-ma-sotto-pressione |
 | **Platform** | PC (Steam) |
-| **Target Audience** | Giocatori rilassati che amano ottimizzare e costruire sistemi (vedi Target Player Profile) |
+| **Target Audience** | Giocatori di incrementali che amano la crescita da zero (vedi Target Player Profile) |
 | **Player Count** | Single-player |
-| **Session Length** | 30-120 minuti (da validare) |
+| **Session Length** | Una run dura 4-5 ore reali, giocate in più sessioni (salvataggio e ripresa obbligatori); una sessione 30-120 minuti |
 | **Monetization** | Premium (goal: sell su Steam); nessun timer di attesa né microtransazioni |
 | **Estimated Scope** | Small-Medium (1 settimana - 2 mesi, solo), da definire; nessuna data di rilascio |
-| **Comparable Titles** | Non ricercato. Riferimenti citati dal creatore: Asteroids, Moon Sweeper, CS2 (non analizzati) |
+| **Comparable Titles** | Non ricercato. Riferimento citato dal creatore: Asteroids (incrementale a scadenza); altri titoli citati: Moon Sweeper, CS2 (non analizzati) |
 
 ---
 
 ## Core Fantasy
 
-Dominare la lava, strato dopo strato. Il giocatore parte con quasi nulla e deve costruire tutto da zero; poi arriva il momento in cui le meccaniche si incastrano e tutto diventa potente. La promessa emotiva: la sensazione dell'inizio di un incrementale ("tutto nuovo, poca roba") ripetuta a ogni strato, con la ricompensa di vedere la rete lavorare da sola.
+Salvare il pianeta partendo da un secchiello. Il giocatore sente prima la fatica di iniziare da zero con pochissimo, poi il momento in cui i mezzi ingranano e tutto diventa potente. Ogni run ripropone questo arco con più esperienza.
 
 ---
 
 ## Unique Hook
 
-È come un incrementale classico, E ANCHE la lava scorre davvero lungo canali che disegni tu, e ogni strato ha una regola di lava diversa (densa, veloce, fredda, esplosiva): i canali imparati vanno ripensati, quindi ogni discesa sembra di nuovo "da zero". Il prestigio è scendere più in profondità, non un reset secco.
+È come Asteroids (incrementale a scadenza), E ANCHE la minaccia è un vulcano concreto da svuotare: la lava rimossa è l'unico progresso che conta, e ogni mezzo (secchiello, pala, pompa, trivella, macchine automatiche) cambia il modo in cui la togli. Una run di 4-5 ore con scadenza a 90 giorni rende ogni scelta di investimento pesante.
 
 ---
 
@@ -44,28 +44,28 @@ Dominare la lava, strato dopo strato. Il giocatore parte con quasi nulla e deve 
 
 | Aesthetic | Priority | How We Deliver It |
 | ---- | ---- | ---- |
-| **Sensation** | 1 | Lava che scorre, forge che si accendono, audio rilassante |
-| **Fantasy** | 2 | Dominare la lava, strato dopo strato |
-| **Narrative** | N/A | Nessuna storia prevista |
-| **Challenge** | 4 | Ottimizzare il flusso; mai sopravvivenza o punizione |
+| **Sensation** | 2 | Lava che scende, macchine che accelerano, feedback sonoro soddisfacente |
+| **Fantasy** | 1 | Salvare il pianeta svuotando il vulcano |
+| **Narrative** | 5 | Cornice minima: il vulcano, il conto alla rovescia, il pianeta |
+| **Challenge** | 3 | Arrivare in tempo; pressione leggibile, non punitiva |
 | **Fellowship** | N/A | Single-player |
-| **Discovery** | 3 | Scoprire come cambia la lava nello strato successivo |
-| **Expression** | 5 | Come disegni e sistemi la rete |
-| **Submission** | 1 | Loop a basso stress, ritmo senza fretta |
+| **Discovery** | 4 | Scoprire nuovi mezzi e bonus permanenti tra una run e l'altra |
+| **Expression** | N/A | Poche scelte di stile; le scelte sono di investimento |
+| **Submission** | 2 | Flusso rilassante dentro una pressione gestibile |
 
 ### Key Dynamics
 
-- I giocatori sperimentano layout diversi per sfruttare la regola di lava dello strato.
-- Quando la rete funziona, si fermano a guardarla scorrere prima di scendere.
-- Nell'ultimo 15-20% di ogni strato l'automazione prende quasi tutto in carico, ma il giocatore resta sempre attivo.
+- Il giocatore pianifica quanto investire in mezzi migliori contro quanto estrarre subito.
+- A metà run riconosce il momento "ora ingranano" e lo cerca nelle run successive.
+- Nell'ultimo 15-20% della run le automazioni fanno quasi tutto, ma il giocatore resta sempre attivo.
 
 ### Core Mechanics
 
-1. Griglia di canali di lava: piazzi e correggi tratti, la lava scorre in modo fluido (simulazione leggera).
-2. Macchine e forge (3-4 tipi in MVP) che trasformano la lava in risorse.
-3. Acquisti e potenziamenti incrementali che sbloccano rami e macchine.
-4. Strati con regole di lava diverse; scendere è il prestigio.
-5. Automazione: porta il peso del finale di strato senza togliere decisioni.
+1. Estrazione manuale della lava (secchiello) e potenziamenti dell'azione.
+2. Mezzi acquistabili in sequenza (pala, pompa, trivella, macchine automatiche) con costi crescenti.
+3. Conto alla rovescia di 90 giorni di gioco (circa 3 minuti reali per giorno) con lava residua visibile.
+4. Fine run: salvezza se la lava è tutta fuori entro il giorno 90, eruzione altrimenti.
+5. Bonus permanenti guadagnati a fine run (anche perdendo) che rendono più forte la partenza successiva.
 
 ---
 
@@ -75,76 +75,81 @@ Dominare la lava, strato dopo strato. Il giocatore parte con quasi nulla e deve 
 
 | Need | How This Game Satisfies It | Strength |
 | ---- | ---- | ---- |
-| **Autonomy** | Disegni tu la rete di canali | Core |
-| **Competence** | Il flusso migliora visibilmente con le tue scelte | Core |
+| **Autonomy** | Scegli come investire e in quale ordine comprare i mezzi | Core |
+| **Competence** | Ogni run supera la precedente; si vede il miglioramento | Core |
 | **Relatedness** | Assente per scelta | Minimal |
 
 ### Player Type Appeal (Bartle Taxonomy)
 
-- [x] **Achievers** — completare gli strati, migliorare la resa
-- [x] **Explorers** — scoprire le regole del prossimo strato
+- [x] **Achievers** — salvare il pianeta, battere la run precedente
+- [x] **Explorers** — scoprire mezzi e bonus
 - [ ] **Socializers** — non servito
 - [ ] **Killers/Competitors** — non servito
 
 ### Flow State Design
 
-- **Onboarding curve**: da definire; i primi minuti partono con pochi strumenti e un solo canale.
-- **Difficulty scaling**: la complessità cresce con le regole degli strati, non con la pressione.
-- **Feedback clarity**: numeri e animazioni che salgono, resa visibile della rete.
-- **Recovery from failure**: nessun fallimento punitivo; correggere un canale è sempre possibile.
+- **Onboarding curve**: da definire; i primi minuti sono solo il secchiello e il numero che scende.
+- **Difficulty scaling**: la scadenza è fissa, il giocatore diventa più forte; la sfida cala o cresce con i bonus permanenti.
+- **Feedback clarity**: lava residua e giorni rimasti sempre visibili.
+- **Recovery from failure**: perdere dà bonus permanenti e si riparte subito; da definire quanto dura il "perso dopo 4-5 ore".
 
 ---
 
 ## Core Loop
 
 ### Moment-to-Moment (30 seconds)
-Piazzi un tratto di canale, la lava parte e un numero sale. Feedback visivo e sonoro (lava che scorre, forge che si accendono).
+Prendi lava dal vulcano (secchiello, poi mezzi) e vedi la barra della lava residua scendere.
 
 ### Short-Term (5-15 minutes)
-Raccogli risorse, compri una macchina o un ramo, noti la resa migliorata. Qui nasce il "ancora uno".
+Accumuli risorse per comprare il mezzo successivo; ogni acquisto accelera in modo visibile l'estrazione.
 
 ### Session-Level (30-120 minutes)
-Completi uno strato; l'automazione regge da sola; scendi allo strato dopo, dove le regole cambiano e riparti con poca roba.
+Una sessione fa avanzare la run di qualche giorno di gioco; si può salvare e riprendere. Ogni sessione ha un traguardo (un nuovo mezzo, una soglia di lava).
 
 ### Long-Term Progression
-Gli strati sono la progressione lunga; il gioco finisce al nucleo del vulcano. Il prestigio è la discesa.
+Una run è di 4-5 ore con 90 giorni di gioco; tra le run i bonus permanenti ti fanno partire più forte. L'obiettivo finale è salvare il pianeta, poi eventuali vulcani più difficili (da definire).
 
 ### Retention Hooks
-- **Curiosity**: la regola di lava dello strato successivo.
-- **Investment**: la rete costruita e i potenziamenti.
+- **Curiosity**: il mezzo successivo, la run successiva con più bonus.
+- **Investment**: la run in corso e i bonus permanenti.
 - **Social**: assente.
-- **Mastery**: ottimizzare il flusso.
+- **Mastery**: arrivare al giorno 90 con margine.
 
 ---
 
 ## Game Pillars
 
 ### Pillar 1: Parti dal poco
-Ogni strato riparte con pochi strumenti e molto da costruire.
+Ogni run riparte con un secchiello e molto da costruire.
 
 *Design test*: tra "più comodo" e "più da zero", vince da zero.
 
-### Pillar 2: Flusso, non fretta
-Nessun timer punitivo, nessun fallimento; la sfida è ottimizzare.
+### Pillar 2: Pressione leggibile
+La scadenza di 90 giorni è sempre visibile e mai improvvisa; la tensione è chiara, non stressante.
 
-*Design test*: tra tensione e calma, vince la calma.
+*Design test*: tra "più sorpresa" e "più chiaro", vince più chiaro.
 
 ### Pillar 3: Le tue mani sulla lava
-Disegni e correggi tu la rete; l'automazione completa il lavoro ma non lo sostituisce.
+Sei sempre attivo; l'automazione completa il lavoro (soprattutto nell'ultimo 15-20% della run) ma non lo sostituisce.
 
 *Design test*: se una scelta toglie decisioni al giocatore, si scarta.
 
 ### Pillar 4: Il momento in cui scatta
-Alla fine di ogni strato la rete funziona da sola e si vede e si sente.
+Il punto in cui i mezzi ingranano si vede e si sente.
 
 *Design test*: se una feature indebolisce quel momento, si taglia.
 
+### Pillar 5: Perdere insegna
+Perdere non cancella tutto: dà bonus e una run successiva più forte.
+
+*Design test*: se una sconfitta ti lascia a mani vuote, si rivede.
+
 ### Anti-Pillars (What This Game Is NOT)
 
-- **NOT morte o game over**: romperebbe "Flusso, non fretta".
-- **NOT gioco idle da lasciare aperto**: romperebbe "Le tue mani sulla lava"; il giocatore deve sempre essere attivo.
-- **NOT combattimento o nemici**: sposterebbe il tono dal chill alla sfida.
-- **NOT microtransazioni o timer di attesa**: è un gioco premium da vendere su Steam.
+- **NOT idle da lasciare aperto**: romperebbe "Le tue mani sulla lava"; il giocatore deve sempre essere attivo.
+- **NOT combattimento o nemici**: sposterebbe il tono dalla gestione alla sfida d'azione.
+- **NOT microtransazioni o timer di attesa reali**: è un gioco premium da vendere su Steam.
+- **NOT sconfitta punitiva**: perdere dopo 4-5 ore non deve cancellare i progressi permanenti.
 
 ---
 
@@ -152,7 +157,8 @@ Alla fine di ogni strato la rete funziona da sola e si vede e si sente.
 
 | Reference | What We Take From It | What We Do Differently | Why It Matters |
 | ---- | ---- | ---- | ---- |
-| Asteroids, Moon Sweeper, CS2 (citati dal creatore) | Da analizzare | Da analizzare | Non ricercato |
+| Asteroids (incrementale a scadenza, citato) | Scadenza a giorni come cornice | Vulcano da svuotare, run lunga | Da analizzare, non ricercato |
+| Moon Sweeper, CS2 (citati) | Da analizzare | Da analizzare | Non ricercato |
 
 **Non-game inspirations**: da definire.
 
@@ -164,11 +170,11 @@ Alla fine di ogni strato la rete funziona da sola e si vede e si sente.
 | ---- | ---- |
 | **Age range** | Da definire |
 | **Gaming experience** | Casual / Mid-core |
-| **Time availability** | Sessioni da 30-120 minuti |
+| **Time availability** | Sessioni da 30-120 minuti; run lunghe su più sessioni |
 | **Platform preference** | PC (Steam) |
 | **Current games they play** | Da ricercare |
-| **What they're looking for** | Un incrementale rilassante in cui sentirsi sempre attivi e vedere il sistema crescere |
-| **What would turn them away** | Combattimento, timer di attesa, sfida punitiva |
+| **What they're looking for** | Un incrementale con una missione chiara e la crescita da zero |
+| **What would turn them away** | Puzzle di layout (provato nel prototipo lava-flow), combattimento, attese forzate |
 
 ---
 
@@ -176,13 +182,13 @@ Alla fine di ogni strato la rete funziona da sola e si vede e si sente.
 
 | Consideration | Assessment |
 | ---- | ---- |
-| **Recommended Engine** | Godot (scelta del creatore); versione da fissare con `/setup-engine` |
-| **Key Technical Challenges** | Simulazione di flusso di lava leggera e leggibile; salvataggio della rete |
-| **Art Style** | Da definire con `/art-bible` (semplice e leggibile) |
+| **Recommended Engine** | Godot 4.7.2, GDScript (scelta del creatore) |
+| **Key Technical Challenges** | Numeri molto grandi, salvataggio e ripresa di run da 4-5 ore, bilanciamento a lungo termine |
+| **Art Style** | Da definire con `/art-bible` |
 | **Art Pipeline Complexity** | Da definire |
-| **Audio Needs** | Moderate (ambiente rilassante, feedback di forge e lava) |
+| **Audio Needs** | Moderate (feedback di estrazione e macchine) |
 | **Networking** | None |
-| **Content Volume** | MVP: 3 strati, 3-4 macchine; visione piena: 8-10 strati |
+| **Content Volume** | MVP: 5-6 mezzi per una run; visione piena: più mezzi e più vulcani |
 | **Procedural Systems** | Nessuno previsto |
 
 ---
@@ -190,46 +196,48 @@ Alla fine di ogni strato la rete funziona da sola e si vede e si sente.
 ## Risks and Open Questions
 
 ### Design Risks
-- Bilanciare quanto aiuta l'automazione senza togliere decisioni.
-- Il layout dei canali deve restare rilassante e non diventare un puzzle.
+- Una run di 4-5 ore con scadenza può risultare stressante o frustrante se si perde alla fine: serve un modo per non perdere tutto.
+- Bilanciare economia e scadenza su 90 giorni: facile troppo corta o troppo lunga.
+- Il prototipo ha mostrato che il giocatore rifiuta i puzzle di layout: evitare scelte che sembrano un puzzle.
 
 ### Technical Risks
-- Simulazione del flusso di lava leggera in Godot (non verificato; TD-FEASIBILITY non eseguito in Lean mode, fattibilità non valutata).
+- Gestione di numeri molto grandi e del salvataggio in Godot (non verificato; TD-FEASIBILITY non eseguito in Lean mode, fattibilità non valutata).
 
 ### Market Risks
 - Non ricercato: nessuna analisi di mercato, concorrenti o dimensione del pubblico.
 
 ### Scope Risks
 - Tempi non fissati (da 1 settimana a 2 mesi); PR-SCOPE non eseguito in Lean mode.
-- Contenuto per strato potrebbe gonfiarsi.
+- Una run da 4-5 ore chiede molto contenuto e tuning.
 
 ### Open Questions
-- Il momento "da zero a tutto funziona" è soddisfacente? Risposta: prototipo del primo strato.
-- Quanto deve essere attivo il giocatore nell'ultimo 15-20% di ogni strato?
+- Cosa succede a chi perde a ore 4? Bonus permanenti bastano? (Prototipo: run accelerata di 15-20 minuti.)
+- Il conto alla rovescia di 90 giorni è motivante o ansiogeno?
+- Quanto deve essere attivo il giocatore nell'ultimo 15-20% della run?
 
 ---
 
 ## MVP Definition
 
-**Core hypothesis**: il passaggio da "poca roba, tutto da costruire" a "la rete lavora da sola" è soddisfacente e invoglia a scendere allo strato dopo.
+**Core hypothesis**: dare al giocatore un secchiello e 90 giorni di scadenza crea la sensazione di partire da zero e diventare potente in modo soddisfacente e motivante.
 
 **Required for MVP**:
-1. 3 strati giocabili con regole di lava diverse.
-2. Griglia di canali con lava che scorre.
-3. 3-4 tipi di macchina.
-4. Automazione che prende il 15-20% finale di ogni strato.
+1. Una run con scadenza (anche accelerata a 15-20 minuti per i test).
+2. 5-6 mezzi acquistabili in sequenza.
+3. Barra della lava residua e giorni rimasti.
+4. Vittoria e sconfitta con riavvio e un bonus permanente semplice.
 
 **Explicitly NOT in MVP**:
-- Strati oltre il terzo e la progressione di meta.
-- Musica e audio completi (solo feedback essenziale).
+- Run di 4-5 ore complete e salvataggio completo.
+- Più vulcani, meta-progressione ampia, audio completo.
 
 ### Scope Tiers
 
 | Tier | Content | Features | Timeline |
 | ---- | ---- | ---- | ---- |
-| **MVP** | 3 strati | Loop base e automazione finale | Da definire |
-| **Vertical Slice** | 1 strato rifinito | Core + progressione | Da definire |
-| **Alpha** | 8-10 strati, placeholder | Tutte le feature, grezze | Da definire |
+| **MVP** | 1 vulcano, run accelerata | Loop di estrazione, mezzi, scadenza | Da definire |
+| **Vertical Slice** | 1 run completa da 4-5 ore | Core + bonus permanenti + salvataggio | Da definire |
+| **Alpha** | Più mezzi e vulcani, placeholder | Tutte le feature, grezze | Da definire |
 | **Full Vision** | Contenuto completo | Tutte le feature, rifinite | Da definire |
 
 ---
@@ -242,10 +250,9 @@ Non scelto. Da definire con `/art-bible`; CD-PILLARS e AD-CONCEPT-VISUAL non ese
 
 ## Next Steps
 
-- [ ] Fissare Godot e la sua versione (`/setup-engine`)
-- [ ] `/art-bible` solo se il gioco ha stories di asset visivi (a rigor standard)
 - [ ] `/design-review design/gdd/game-concept.md`
-- [ ] **Prototipo del nucleo** (`/prototype [flusso di lava]`) per validare il loop
-- [ ] Se PROCEED: `/map-systems`, poi `/design-system`
+- [ ] **Nuovo prototipo** (`/prototype` con il nuovo concept: secchiello, mezzi, scadenza)
+- [ ] Se PROCEED: `/map-systems`, poi `/design-system` (economia e progressione sono le prime)
+- [ ] `/art-bible` solo se il gioco ha stories di asset visivi (a rigor standard)
 - [ ] `/create-architecture`, `/architecture-decision`, `/architecture-review`
 - [ ] `/gate-check` prima di Production
