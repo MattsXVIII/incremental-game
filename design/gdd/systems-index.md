@@ -24,7 +24,7 @@ Magma Descent è un incrementale attivo in 3D prima persona: il giocatore svuota
 | 5 | Lava e Secchiello | Gameplay | MVP | Designed | design/gdd/lava-e-secchiello.md | Game Data Config, Player Controller, Volcano World |
 | 6 | Discesa e Traversata | Gameplay | MVP | Designed | design/gdd/discesa-e-traversata.md | Player Controller, Volcano World |
 | 7 | Consegna (carro) | Economy | MVP | Designed | design/gdd/consegna-carro.md | Lava e Secchiello |
-| 8 | Economia | Economy | MVP | Not Started | — | Game Data Config, Consegna |
+| 8 | Economia | Economy | MVP | Designed | design/gdd/economia.md | Game Data Config, Consegna |
 | 9 | Strumenti e Negozio | Progression | MVP | Not Started | — | Player Controller, Lava e Secchiello, Discesa e Traversata, Economia |
 | 10 | Esito run e riavvio | Core | MVP | Not Started | — | Run Clock, Lava e Secchiello |
 | 11 | Macchine (carrucola, pompa, carrello) | Gameplay | Vertical Slice | Not Started | — | Strumenti e Negozio, Economia |
