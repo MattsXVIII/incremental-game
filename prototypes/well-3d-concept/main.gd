@@ -111,13 +111,13 @@ func _ring(outer: float, inner: float, height: float, y_center: float, mat: Mate
 	hole.radius = inner
 	hole.height = height + 2.0
 	hole.sides = 64
-	hole.operation = CSGShape3D.OPERATION_SUBTRACT
+	hole.operation = 2  # 2 = sottrai (CSG)
 	c.add_child(hole)
 	for g in gaps:  # g = Vector2(raggio, angolo): varco nella ringhiera (attacco corda)
 		var b := CSGBox3D.new()
 		b.size = Vector3(3.5, height + 2.0, 3.5)
 		b.position = _pol(g.x, g.y, 0.0)
-		b.operation = CSGShape3D.OPERATION_SUBTRACT
+		b.operation = 2  # 2 = sottrai (CSG)
 		c.add_child(b)
 	add_child(c)
 	return c
