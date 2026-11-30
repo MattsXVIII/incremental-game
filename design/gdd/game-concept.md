@@ -1,13 +1,13 @@
 # Game Concept: Magma Descent (titolo di lavoro, da rivedere)
 
 *Created: 2026-11-30 (riscritto dopo il PIVOT del prototipo lava-flow)*
-*Status: Draft*
+*Status: Draft (camera: prima persona, 3D)*
 
 ---
 
 ## Elevator Pitch
 
-> Un vulcano sta per eruttare: hai 90 giorni di gioco (4-5 ore reali) per svuotarlo e salvare il pianeta. Parti con un secchiello e arrivi a macchine enormi, partita dopo partita, ripartendo ogni volta da zero ma più forte.
+> Un vulcano sta per eruttare: hai 90 giorni di gioco (4-5 ore reali) per svuotarlo e salvare il pianeta. In prima persona fai tutto con le tue mani: parti con un secchiello, prendi lava, scendi sempre più in profondità nel vulcano e ottieni strumenti migliori; le macchine arrivano dopo solo per facilitarti.
 
 ---
 
@@ -15,7 +15,7 @@
 
 | Aspect | Detail |
 | ---- | ---- |
-| **Genre** | Incrementale a run con scadenza, chill-ma-sotto-pressione |
+| **Genre** | Incrementale attivo a run con scadenza, in 3D prima persona |
 | **Platform** | PC (Steam) |
 | **Target Audience** | Giocatori di incrementali che amano la crescita da zero (vedi Target Player Profile) |
 | **Player Count** | Single-player |
@@ -28,7 +28,7 @@
 
 ## Core Fantasy
 
-Salvare il pianeta partendo da un secchiello. Il giocatore sente prima la fatica di iniziare da zero con pochissimo, poi il momento in cui i mezzi ingranano e tutto diventa potente. Ogni run ripropone questo arco con più esperienza.
+Salvare il pianeta partendo da un secchiello, con le proprie mani. Il giocatore sente prima la fatica di iniziare da zero con pochissimo, poi il momento in cui i mezzi ingranano e tutto diventa potente. Ogni run ripropone questo arco con più esperienza.
 
 ---
 
@@ -61,8 +61,8 @@ Salvare il pianeta partendo da un secchiello. Il giocatore sente prima la fatica
 
 ### Core Mechanics
 
-1. Estrazione manuale della lava (secchiello) e potenziamenti dell'azione.
-2. Mezzi acquistabili in sequenza (pala, pompa, trivella, macchine automatiche) con costi crescenti.
+1. Estrazione manuale in prima persona: immergi il secchiello nella lava, lo porti al punto di consegna, scendi più in profondità per lava più ricca (la fatica è la parte centrale del gioco).
+2. Strumenti acquistabili in sequenza (secchio più grande, corda, guanti, stivali) e macchine che facilitano il lavoro (carrucola, pompa, carrello) senza sostituire il giocatore.
 3. Conto alla rovescia di 90 giorni di gioco (circa 3 minuti reali per giorno) con lava residua visibile.
 4. Fine run: salvezza se la lava è tutta fuori entro il giorno 90, eruzione altrimenti.
 5. Bonus permanenti guadagnati a fine run (anche perdendo) che rendono più forte la partenza successiva.
@@ -98,10 +98,10 @@ Salvare il pianeta partendo da un secchiello. Il giocatore sente prima la fatica
 ## Core Loop
 
 ### Moment-to-Moment (30 seconds)
-Prendi lava dal vulcano (secchiello, poi mezzi) e vedi la barra della lava residua scendere.
+In prima persona immergi il secchiello nella lava, lo riempi e lo porti verso l'uscita; il peso del secchiello ti rallenta. Vedi la lava residua scendere a ogni consegna.
 
 ### Short-Term (5-15 minutes)
-Accumuli risorse per comprare il mezzo successivo; ogni acquisto accelera in modo visibile l'estrazione.
+Fai una consegna dopo l'altra, compri lo strumento successivo e scendi di un livello più in profondità; ogni acquisto accorcia il viaggio o riempie di più il secchio.
 
 ### Session-Level (30-120 minutes)
 Una sessione fa avanzare la run di qualche giorno di gioco; si può salvare e riprendere. Ogni sessione ha un traguardo (un nuovo mezzo, una soglia di lava).
@@ -130,7 +130,7 @@ La scadenza di 90 giorni è sempre visibile e mai improvvisa; la tensione è chi
 *Design test*: tra "più sorpresa" e "più chiaro", vince più chiaro.
 
 ### Pillar 3: Le tue mani sulla lava
-Sei sempre attivo; l'automazione completa il lavoro (soprattutto nell'ultimo 15-20% della run) ma non lo sostituisce.
+Il giocatore fa tutto di persona; le macchine facilitano il lavoro (soprattutto verso la fine della run) ma non lo sostituiscono.
 
 *Design test*: se una scelta toglie decisioni al giocatore, si scarta.
 
@@ -182,10 +182,10 @@ Perdere non cancella tutto: dà bonus e una run successiva più forte.
 
 | Consideration | Assessment |
 | ---- | ---- |
-| **Recommended Engine** | Godot 4.7.2, GDScript (scelta del creatore) |
-| **Key Technical Challenges** | Numeri molto grandi, salvataggio e ripresa di run da 4-5 ore, bilanciamento a lungo termine |
-| **Art Style** | Da definire con `/art-bible` |
-| **Art Pipeline Complexity** | Da definire |
+| **Recommended Engine** | Godot 4.7.2, GDScript, 3D (scelta del creatore) |
+| **Key Technical Challenges** | Movimento e camera in prima persona, scene del vulcano a più livelli di profondità, lava (aspetto e interazione), salvataggio e ripresa di run da 4-5 ore, bilanciamento a lungo termine |
+| **Art Style** | 3D prima persona; stile da definire con `/art-bible` |
+| **Art Pipeline Complexity** | Medium-High (3D); da definire con `/art-bible` |
 | **Audio Needs** | Moderate (feedback di estrazione e macchine) |
 | **Networking** | None |
 | **Content Volume** | MVP: 5-6 mezzi per una run; visione piena: più mezzi e più vulcani |
@@ -223,9 +223,10 @@ Perdere non cancella tutto: dà bonus e una run successiva più forte.
 
 **Required for MVP**:
 1. Una run con scadenza (anche accelerata a 15-20 minuti per i test).
-2. 5-6 mezzi acquistabili in sequenza.
-3. Barra della lava residua e giorni rimasti.
-4. Vittoria e sconfitta con riavvio e un bonus permanente semplice.
+2. Prima persona: camminare, scendere nel vulcano, riempire il secchiello e consegnare (grafica placeholder).
+3. 3-4 strumenti acquistabili e una macchina semplice.
+4. Lava residua e giorni rimasti visibili.
+5. Vittoria e sconfitta con riavvio e un bonus permanente semplice.
 
 **Explicitly NOT in MVP**:
 - Run di 4-5 ore complete e salvataggio completo.
@@ -251,8 +252,8 @@ Non scelto. Da definire con `/art-bible`; CD-PILLARS e AD-CONCEPT-VISUAL non ese
 ## Next Steps
 
 - [ ] `/design-review design/gdd/game-concept.md`
-- [ ] **Nuovo prototipo** (`/prototype` con il nuovo concept: secchiello, mezzi, scadenza)
-- [ ] Se PROCEED: `/map-systems`, poi `/design-system` (economia e progressione sono le prime)
+- [x] Prototipi 2D: carry-lava-concept = PROCEED sul loop attivo (vedi `prototypes/carry-lava-concept/README.md`)
+- [ ] `/map-systems`, poi `/design-system` (movimento in prima persona, estrazione, economia e progressione sono le prime)
 - [ ] `/art-bible` solo se il gioco ha stories di asset visivi (a rigor standard)
 - [ ] `/create-architecture`, `/architecture-decision`, `/architecture-review`
 - [ ] `/gate-check` prima di Production
