@@ -1,0 +1,42 @@
+{
+  "data_version": 1,
+  "_nota": "Valori presi dai GDD (player-controller, volcano-world, lava-e-secchiello, economia). Cambiali qui e rilancia con F5.",
+  "time": { "day_seconds": 180.0, "game_days": 90 },
+  "player": {
+    "walk_speed": 3.5,
+    "sprint_multiplier": 1.6,
+    "climb_speed": 1.8,
+    "load_slow_factor": 0.5,
+    "gravity": 9.8,
+    "jump_height": 0.6,
+    "stamina_max": 100.0,
+    "stamina_regen": 12.0,
+    "sprint_drain": 20.0,
+    "jump_cost": 15.0,
+    "sprint_resume_threshold": 25.0,
+    "interact_range": 2.5,
+    "mouse_sensitivity_deg": 0.12
+  },
+  "bucket": { "capacity": 10.0, "fill_rate": 5.0, "fill_range_m": 2.0 },
+  "economy": { "coin_per_value": 0.5 },
+  "world": {
+    "shaft_radius_m": 25.0,
+    "ledge_width_m": 8.0,
+    "rail_height_m": 2.0,
+    "rope_offset_m": 6.0,
+    "rim_to_shaft_m": 12.0,
+    "abyss_margin_m": 15.0,
+    "layers": [
+      { "name": "Cornice alta",     "depth_m": 15.0,  "lava_richness": 1.0,  "lava_points": 3, "pool_distance_m": 6.0,  "pool_units": 1000.0 },
+      { "name": "Cornice media",    "depth_m": 40.0,  "lava_richness": 2.5,  "lava_points": 3, "pool_distance_m": 8.0,  "pool_units": 2000.0 },
+      { "name": "Cornice bassa",    "depth_m": 80.0,  "lava_richness": 5.5,  "lava_points": 4, "pool_distance_m": 10.0, "pool_units": 2500.0 },
+      { "name": "Cornice profonda", "depth_m": 140.0, "lava_richness": 11.0, "lava_points": 4, "pool_distance_m": 12.0, "pool_units": 1250.0 }
+    ]
+  },
+  "test": {
+    "_nota": "Il salto e lo scatto sono potenziamenti nel gioco vero: qui partono bloccati, il tasto U li sblocca. speedup_levels = tasti 1,2,3 (moltiplicano velocita di cammino, corda e riempimento).",
+    "speedup_levels": [1.0, 3.0, 10.0],
+    "jump_unlocked": false,
+    "sprint_unlocked": false
+  }
+}
