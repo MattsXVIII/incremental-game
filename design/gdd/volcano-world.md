@@ -22,12 +22,12 @@ Volcano World descrive lo spazio 3D in cui si gioca e i dati che lo definiscono.
 
 1. **Forma.** Un solo pozzo verticale: un cilindro di raggio `shaft_radius_m` e bordo del cratere in alto (quota 0). La profondità si misura in metri sotto il bordo. Non ci sono altre stanze, grotte o gallerie nell'MVP.
 2. **Cornici (strati).** Ogni strato è una cornice ad anello lungo la parete, larga `ledge_width_m`, a profondità `depth_m`. Gli strati sono ordinati dal più alto al più profondo. Lo strato 1 è il più vicino al bordo.
-3. **Bordo del cratere (superficie).** È la zona di partenza: punto di inizio della run, carro (consegna), negozio. È a distanza `rim_to_shaft_m` metri a piedi dall'attacco della prima corda. Non contiene lava.
-4. **Pozze di lava.** Ogni strato ha `lava_points` punti di prelievo, posti sulla cornice a distanza `pool_distance_m` (a piedi) dall'attacco della corda che sale (non dalla corda che scende). Il numero e la posizione sono di Volcano World; quanta lava c'è e come si riempie il secchio è di Lava e Secchiello.
+3. **Bordo del cratere (superficie).** È la zona di partenza: punto di inizio della run, carro (consegna), negozio. È a distanza `rim_to_shaft_m` metri a piedi dall'attacco della prima corda. Non contiene lava. Il suo orlo interno, verso il pozzo, ha la stessa barriera delle cornici (regola 8), interrotta solo all'attacco della prima corda.
+4. **Pozze di lava.** Ogni strato ha `lava_points` punti di prelievo, posti sulla cornice a distanza `pool_distance_m` (a piedi) dall'attacco della corda che sale (non dalla corda che scende). **Posizione:** sulla linea mediana della cornice (raggio `shaft_radius_m − ledge_width_m / 2`) i percorsi si misurano lungo quell'arco. Le pozze stanno dal lato opposto alla corda che scende: la corda che scende è a `+rope_offset_m` dall'attacco della corda che sale in senso orario, le pozze sono a `−pool_distance_m` in senso antiorario. I `lava_points` punti stanno tutti alla stessa distanza lungo l'arco e sono distribuiti a intervalli regolari sulla larghezza della cornice (in direzione radiale), ognuno a almeno `pool_spacing_m` dal vicino. Il numero e la posizione sono di Volcano World; quanta lava c'è e come si riempie il secchio è di Lava e Secchiello.
 5. **Ricchezza.** Ogni strato ha `lava_richness`, un moltiplicatore (1,0 = lava base) che Lava e Secchiello e Economia usano per il valore della lava presa lì. Scendere deve rendere di più: le ricchezze non decrescono con la profondità (nell'MVP crescono a ogni strato).
 6. **Corde.** Tra il bordo e lo strato 1 e tra due strati consecutivi c'è una corda (o scala) appesa alla parete, con punto di attacco in alto e in basso (sulle cornici o sul bordo). La lunghezza è la differenza di profondità. Le regole (agganciarsi, salire, scendere) sono di Discesa e Traversata e Player Controller. Su ogni cornice la corda che scende parte a `rope_offset_m` metri a piedi da quella che sale (stesso valore per tutte le cornici): chi risale da una cornice intermedia cammina quella distanza tra le due corde.
 7. **Accesso agli strati.** Ogni strato dallo strato 2 in poi richiede un accesso, `access_id`, che il giocatore acquista nel negozio (la corda più lunga). Finché non lo ha, la corda verso quello strato non c'è e il giocatore non può scendere sotto lo strato precedente. Lo strato 1 non richiede nulla (`access_id` assente). Il negozio decide cosa sia un accesso e quanto costi.
-8. **Bordo interno.** L'orlo interno di ogni cornice ha una barriera di collisione alta `rail_height_m`, sempre maggiore del salto massimo del Player Controller (`jump_height` massimo 1.5 m): non si cade per sbaglio guardando altrove. La barriera si interrompe solo agli attacchi delle corde. **Collisione e aspetto sono separati**: in prima persona (occhi a circa 1,6 m) l'aspetto è un corrimano basso e aperto (circa 1 m), che lascia vedere il pozzo; la parte alta della barriera è una collisione invisibile.
+8. **Bordo interno.** L'orlo interno di ogni cornice ha una barriera di collisione alta `rail_height_m`, sempre maggiore del salto massimo del Player Controller (`jump_height` massimo 1.5 m) con un margine per la capsula del personaggio (predefinito 2,0 m): non si cade per sbaglio guardando altrove. La barriera si interrompe solo agli attacchi delle corde. **Collisione e aspetto sono separati**: in prima persona (occhi a circa 1,6 m) l'aspetto è un corrimano basso e aperto (circa 1 m), che lascia vedere il pozzo; la parte alta della barriera è una collisione invisibile.
 9. **Fondo e caduta.** Sotto lo strato più profondo c'è un lago di lava a `abyss_margin_m` metri sotto di esso. Quella quota è la quota minima del vulcano (`min_height`): se il personaggio la raggiunge, il Player Controller lo riporta al carro e il secchio si svuota (decisione già presa nel Player Controller). **Decisione di Teo: la caduta è solo una rete di sicurezza** (per esempio un errore di collisione), non un meccanismo di gioco. Non esiste un punto in cui buttarsi di proposito: l'unico modo di scendere sono le corde. La regola 10 del Player Controller (secchio svuotato) resta come protezione contro le scorciatoie nel caso la rete scatti.
 10. **Nessun pericolo.** Nessun nemico, calore che fa danno o timer d'area nell'MVP. La pressione viene solo dal Run Clock.
 11. **Luce e lettura.** Ogni strato ha un aspetto riconoscibile (colore e intensità della lava, luce) per far capire a colpo d'occhio a che profondità si è. Il dettaglio è di Visual lava e feedback; qui conta solo che ogni strato abbia un'identità propria.
@@ -47,7 +47,8 @@ Volcano World descrive lo spazio 3D in cui si gioca e i dati che lo definiscono.
 | `data_version` | int | ≥ 1 | 1 |
 | `shaft_radius_m` | float (m) | 10–60 | 25 |
 | `ledge_width_m` | float (m) | 4–20 | 8 |
-| `rail_height_m` | float (m) | 1.6–3.0 | 1.6 |
+| `rail_height_m` | float (m) | 1.6–3.0 | 2.0 |
+| `pool_spacing_m` | float (m) | 1–4 | 1.5 |
 | `rope_offset_m` | float (m) | 0–30 | 6 |
 | `rim_to_shaft_m` | float (m) | 3–60 | 12 |
 | `abyss_margin_m` | float (m) | 5–100 | 15 |
@@ -55,7 +56,7 @@ Volcano World descrive lo spazio 3D in cui si gioca e i dati che lo definiscono.
 
 Record di `layers`: `id` (testo unico), `name` (testo), `depth_m` (float, 5–1000), `lava_richness` (float, 0,5–100), `lava_points` (int, 1–12), `pool_distance_m` (float, 2–60, e ≤ metà della circonferenza della linea mediana della cornice, cioè il percorso a piedi più lungo), `access_id` (testo oppure assente).
 
-**Vincoli tra chiavi** (verificati da Game Data Config): `depth_m` strettamente crescente da uno strato al successivo; `lava_richness` non decrescente; `rail_height_m` strettamente maggiore di `jump_height` massimo in `player_stats.json`; `rope_offset_m` ≤ metà della circonferenza della linea mediana della cornice; lo strato 1 senza `access_id`; ogni `access_id` presente è unico e fa riferimento a un accesso esistente in `shop_tools.json` (riferimento a un id inesistente = errore).
+**Vincoli tra chiavi** (verificati da Game Data Config): `depth_m` strettamente crescente da uno strato al successivo; `lava_richness` non decrescente; `rail_height_m` strettamente maggiore di `jump_height` massimo in `player_stats.json`; `rope_offset_m` ≤ metà della circonferenza della linea mediana della cornice, e `pool_distance_m` + `rope_offset_m` ≤ tutta la circonferenza (pozze e corda che scende non si sovrappongono); `lava_points` × `pool_spacing_m` ≤ `ledge_width_m`; lo strato 1 senza `access_id`; ogni `access_id` presente è unico e fa riferimento a un accesso esistente in `shop_tools.json` (riferimento a un id inesistente = errore).
 
 ### States and Transitions
 
@@ -66,6 +67,8 @@ Il mondo è statico (non cambia durante la run). L'unico stato che cambia è l'a
 | Bloccato | `access_id` non ancora acquistato; la corda per scendere non c'è | → Sbloccato (acquisto, con tutti gli strati sopra Sbloccati) · → Acquistato, non raggiungibile (acquisto fuori ordine) |
 | Acquistato, non raggiungibile | L'accesso è stato acquistato fuori ordine: lo strato sopra non è ancora Sbloccato | → Sbloccato (quando tutti gli strati sopra sono Sbloccati) |
 | Sbloccato | La corda c'è, lo strato è raggiungibile | — (non si richiude nella run) |
+
+"Acquistato, non raggiungibile" non è salvato: si ricava dagli accessi acquistati e dallo stato degli strati sopra. Salvataggio registra solo gli accessi acquistati.
 
 Lo strato 1 è sempre Sbloccato. Il primo avvio di una run parte con tutti gli altri Bloccati; i bonus permanenti possono cambiare lo stato di partenza (Meta-progressione).
 
@@ -136,7 +139,7 @@ Una sola pozza (quella dello strato L) e una camminata `rope_offset_m` per ogni 
 - **If il giocatore ha acquistato un accesso ma lo strato precedente non è Sbloccato** (ordine di acquisto fuori sequenza): l'accesso resta registrato; lo strato diventa raggiungibile solo quando tutti i precedenti sono Sbloccati.
 - **If il giocatore tenta di scendere su una corda non ancora presente**: l'attacco non esiste, `interact` non ha bersaglio e non succede nulla (messaggio di Discesa e Traversata).
 - **If il giocatore raggiunge la quota minima** (per esempio un errore di collisione): torna al carro in Camminata e il secchio si svuota (Player Controller, regola 10).
-- **If la cornice è troppo stretta per contenere `lava_points` a `pool_distance_m` dalla corda**: errore di validazione dei dati (`pool_distance_m` deve stare nella cornice, vedi vincolo); in debug ferma l'avvio.
+- **If la cornice è troppo stretta per contenere `lava_points` punti distanziati di `pool_spacing_m`** (`lava_points` × `pool_spacing_m` > `ledge_width_m`) **o troppo corta per `pool_distance_m` e `rope_offset_m`**: errore di validazione dei dati (vedi vincoli tra chiavi); in debug ferma l'avvio.
 - **If si ricarica il file a caldo (F9) mentre il giocatore è in un strato che sparisce o cambia profondità**: il giocatore resta alla sua quota assoluta; se la nuova `min_height` è sopra di lui torna al carro. Comportamento solo di sviluppo.
 - **If un bonus permanente sblocca strati all'inizio della run**: lo stato iniziale di quegli strati è Sbloccato e le corde sono presenti dal primo frame.
 - **If il giocatore salta sul parapetto o lo scavalca con un errore di collisione**: valgono le regole di caduta (fondo, quota minima, secchio svuotato).
@@ -147,6 +150,7 @@ Una sola pozza (quella dello strato L) e una camminata `rope_offset_m` per ogni 
 | Sistema | Tipo | Interfaccia |
 |---------|------|-------------|
 | **Depends on** Game Data Config | Hard | Legge `volcano_layers.json` |
+| **Depends on** Player Controller | Soft | `jump_height` massimo (vincolo sul parapetto) e velocità (solo per i tempi stimati) |
 | **Depends on** Strumenti e Negozio | Soft | Gli `access_id` fanno riferimento ad accessi del negozio |
 | **Depended on by** Player Controller | Hard | Punto di partenza, quota minima, collisioni |
 | **Depended on by** Lava e Secchiello | Hard | Punti di prelievo, `lava_richness` |
@@ -174,21 +178,23 @@ Nota di coerenza: l'indice dei sistemi elenca solo Game Data Config tra le dipen
 - **GIVEN** lo strato più profondo a 140 m e `abyss_margin_m` 15, **WHEN** si calcola `min_height`, **THEN** vale −155 m.
 - **GIVEN** un file con due strati alla stessa `depth_m` in una build di debug, **WHEN** il gioco si avvia, **THEN** l'avvio si ferma con file e chiave nel messaggio.
 - **GIVEN** un file con `lava_richness` decrescente (per esempio 2.0 poi 1.0) in debug, **WHEN** il gioco si avvia, **THEN** l'avvio si ferma con file e chiave.
-- **GIVEN** uno strato con `access_id` inesistente in `shop_tools.json`, **WHEN** i dati vengono caricati, **THEN** viene segnalato come errore di riferimento con file e id.
+- **GIVEN** (rimandato: serve il GDD Strumenti e Negozio) uno strato con `access_id` inesistente in `shop_tools.json`, **WHEN** i dati vengono caricati, **THEN** viene segnalato come errore di riferimento con file e id.
 - **GIVEN** l'inizio di una run, **WHEN** il giocatore prova a scendere oltre lo strato 1, **THEN** non c'è alcuna corda verso lo strato 2 e `interact` all'attacco non fa nulla.
 - **GIVEN** l'acquisto di `access_rope_2`, **WHEN** il giocatore torna al bordo, **THEN** la corda verso lo strato 2 è presente e lo strato 2 è raggiungibile.
 - **GIVEN** `access_rope_3` acquistato ma `access_rope_2` no, **WHEN** il giocatore prova a scendere, **THEN** lo strato 3 non è raggiungibile.
 - **GIVEN** il personaggio che cammina lungo l'orlo interno di una cornice, **WHEN** preme verso il vuoto (anche con il salto massimo di 1.5 m), **THEN** non cade: il parapetto alto almeno 1.6 m lo ferma.
 - **GIVEN** il personaggio che raggiunge la quota −155 m (fondo), **WHEN** il passo fisico successivo è eseguito, **THEN** è riportato al carro e il secchio è vuoto.
+- **GIVEN** il bordo del cratere, **WHEN** il personaggio preme verso il pozzo anche con il salto massimo, **THEN** non cade: la barriera lo ferma, tranne all'attacco della prima corda.
 - **GIVEN** `rail_height_m` uguale a 1.5 con `jump_height` massimo 1.5 in `player_stats.json`, in debug, **WHEN** il gioco si avvia, **THEN** l'avvio si ferma con file e chiave.
 - **GIVEN** il personaggio in piedi su una cornice, **WHEN** si guarda verso il vuoto, **THEN** il pozzo è visibile e l'altezza del corrimano visibile è ≤ 1,2 m (screenshot in `production/qa/evidence/`).
 - **GIVEN** ogni strato, **WHEN** il giocatore vi si trova, **THEN** nella scena sono presenti `lava_points` punti di prelievo, tutti a `pool_distance_m` ± 1 m dalla corda che sale, entro la cornice.
 - **GIVEN** il profilo con valori di partenza e il carico pieno, **WHEN** si calcola `trip_time_up(4)`, **THEN** il risultato è 180 s ± 5 s (nessun bonus) e 51 s ± 3 s con `climb_bonus` 3.0 e `walk_bonus` 1.0; `trip_time_down(4)` senza bonus è 90 s ± 3 s.
-- **GIVEN** ogni strato, **WHEN** lo si confronta con gli altri a parità di luce, **THEN** colore e intensità della lava sono distinguibili a colpo d'occhio (uno screenshot per strato in `production/qa/evidence/`, approvato dal direttore creativo).
-- **GIVEN** un salvataggio con strati 1-3 Sbloccati, **WHEN** la run riprende, **THEN** le corde verso gli strati 2 e 3 sono presenti e quella verso lo strato 4 no.
+- **GIVEN** ogni strato, **WHEN** lo si confronta con gli altri a parità di luce, **THEN** in uno screenshot per strato (salvato in `production/qa/evidence/`) almeno 4 tester su 5 indicano lo strato giusto vedendo solo l'immagine, e la luminanza media di strati consecutivi differisce di almeno il 15%.
+- **GIVEN** (rimandato: serve il GDD Salvataggio) un salvataggio con strati 1-3 Sbloccati, **WHEN** la run riprende, **THEN** le corde verso gli strati 2 e 3 sono presenti e quella verso lo strato 4 no.
 
 ## Open Questions
 
+- **Resa per strato.** `lava_yield(L) = lava_richness[L] / cycle_time(L)` con i valori di partenza (senza riempimento): strato 1 0,0247, strato 2 0,0225, strato 3 0,0246, strato 4 0,0296. Scendere non rende di più finché non arrivano i bonus, e lo strato 2 rende meno dell'1: contraddice la regola 5. Obiettivo proposto: ogni strato rende almeno il 10% in più del precedente. Da sistemare con il GDD Economia, cambiando `lava_richness` o `rope_offset_m`.
 - **Ritmo del viaggio.** I tempi di viaggio (circa 1 giorno di gioco di salita e 1,5 giorni di ciclo al fondo senza bonus) sono provvisori. Va provato con il prototipo 3D del pozzo (rischio alto). Responsabile: GDD Economia e prototipo.
 - **Calore e pericoli.** Nell'MVP non c'è alcun pericolo. Vale la pena avere un calore (per esempio il secchio si svuota se fai troppo tempo) a partire dallo strato 3? Va rivalutato dopo il primo playtest, tenendo conto dell'anti-pillar "niente combattimento" e di "pressione leggibile".
 - **Più vulcani.** Il concept parla di più vulcani come visione futura. Il formato dei dati supporta un solo file per ora; con più vulcani si useranno più file `volcano_*.json`. Da rivalutare in Full Vision.
