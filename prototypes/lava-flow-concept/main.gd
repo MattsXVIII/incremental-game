@@ -45,17 +45,21 @@ func _touches_lava(m: Vector2i) -> bool:
 	return false
 
 
+func _conducts(c: Vector2i) -> bool:
+	return channels.has(c) or machine_cells.has(c)  # le forge lasciano passare la lava
+
+
 func _flow_step() -> void:
 	var to_add: Array[Vector2i] = []
 	for d in dirs:
 		var n: Vector2i = source_cell + d
-		if channels.has(n) and not filled.has(n):
+		if _conducts(n) and not filled.has(n):
 			to_add.append(n)
 	for key in filled.keys():
 		var cell: Vector2i = key
 		for d in dirs:
 			var n: Vector2i = cell + d
-			if channels.has(n) and not filled.has(n):
+			if _conducts(n) and not filled.has(n):
 				to_add.append(n)
 	for n in to_add:
 		filled[n] = true
