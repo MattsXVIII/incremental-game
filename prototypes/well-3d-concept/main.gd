@@ -203,6 +203,7 @@ func _build_world() -> void:
 
 	# carro sul bordo, a rim_to_shaft_m dalla corda 1
 	cart_pos = Vector3(shaft_r + float(wcfg["rim_to_shaft_m"]), 0.0, 0.0)
+	_build_rim_pools()
 	var cart := MeshInstance3D.new()
 	var bm := BoxMesh.new()
 	bm.size = Vector3(2.4, 1.0, 1.6)
@@ -220,6 +221,15 @@ func _build_world() -> void:
 	add_child(cart_body)
 
 
+## Pozze del primo strato: sul bordo del cratere, accanto al carro (non si scende).
+func _build_rim_pools() -> void:
+	var rp: Dictionary = wcfg["rim_pools"]
+	var n := int(rp["count"])
+	for j in n:
+		var pos := cart_pos + Vector3(float(rp["from_cart_m"]), 0.0, (float(j) - (n - 1) / 2.0) * float(rp["spacing_m"]))
+		_add_pool(pos, float(rp["lava_richness"]), float(rp["units"]))
+
+
 func _build_pools(i: int, k: int, depth: float) -> void:
 	var l: Dictionary = layers[i]
 	var pts := int(l["lava_points"])
@@ -227,22 +237,28 @@ func _build_pools(i: int, k: int, depth: float) -> void:
 	for p in pts:
 		var r := (shaft_r - ledge_w) + (float(p) + 0.5) * ledge_w / float(pts)
 		var pos := _pol(r, a, -depth)
-		var m := MeshInstance3D.new()
-		var cm := CylinderMesh.new()
-		cm.top_radius = 0.9
-		cm.bottom_radius = 0.9
-		cm.height = 0.3
-		m.mesh = cm
-		m.material_override = _mat(Color(1.0, 0.45, 0.05), true)
-		m.position = pos + Vector3(0, 0.1, 0)
-		add_child(m)
-		var light := OmniLight3D.new()
-		light.light_color = Color(1.0, 0.5, 0.2)
-		light.light_energy = 1.2
-		light.omni_range = 7.0
-		light.position = pos + Vector3(0, 1.0, 0)
-		add_child(light)
-		pools.append({"mesh": m, "light": light, "layer": i, "units": float(l["pool_units"]), "max": float(l["pool_units"]), "pos": pos})
+		_add_pool(pos, float(l["lava_richness"]), float(l["pool_units"]))
+
+
+func _add_pool(pos: Vector3, rich: float, units: float) -> void:
+	var m := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = 0.9
+	cm.bottom_radius = 0.9
+	cm.height = 0.3
+	m.mesh = cm
+	m.material_override = _mat(Color(1.0, 0.45, 0.05), true)
+	m.position = pos + Vector3(0, 0.1, 0)
+	add_child(m)
+	var light := OmniLight3D.new()
+	light.light_color = Color(1.0, 0.5, 0.2)
+	light.light_energy = 1.2
+	light.omni_range = 7.0
+	light.position = pos + Vector3(0, 1.0, 0)
+	add_child(light)
+	pools.append({"mesh": m, "light": light, "rich": rich, "units": units, "max": units, "pos": pos})
+
+
 
 
 func _build_player() -> void:
@@ -399,7 +415,7 @@ func _walk(delta: float) -> void:
 		var take := minf(minf(float(cfg["bucket"]["fill_rate"]) * speedup * delta, cap - carried_units), pool["units"])
 		pool["units"] -= take
 		carried_units += take
-		carried_value += take * float(layers[pool["layer"]]["lava_richness"])
+		carried_value += take * float(pool["rich"])
 		fill_end_t = run_time
 		v.x = 0.0
 		v.z = 0.0

@@ -4,12 +4,14 @@
 
 ## Ipotesi da testare
 1. Scendere con la corda, riempire tenendo premuto e risalire col secchio pieno è un ciclo piacevole in prima persona.
-2. Il viaggio di risalita dal fondo (circa 1 giorno di gioco = 180 s a velocità normale) pesa il giusto, né noioso né troppo breve.
+2. Il viaggio di risalita dal fondo (circa 1 giorno di gioco = 180 s a velocità normale; ora con corda 3 m/s, ~95 s dal fondo) pesa il giusto, né noioso né troppo breve.
 
 ## Come provarlo (Godot 4.7.2)
 1. Aggiorna il branch di Git sul tuo computer (pull).
 2. Apri Godot → **Import** → scegli `prototypes/well-3d-concept/project.godot` → **Import & Edit**.
 3. Premi **F5**. Clicca nella finestra per catturare il mouse.
+
+Primo strato: 3 pozze sul bordo accanto al carro (non si scende). Si scende solo per gli strati dopo (40, 80, 140 m).
 
 ## Comandi
 WASD muovi · mouse guarda · **click sinistro tenuto** riempie il secchio vicino a una pozza arancione · **E** afferra la corda (palline gialle) o consegna al carro (cassa marrone) · sulla corda **W** sali, **S** scendi · **1/2/3** acceleratore ×1/×3/×10 · **U** sblocca salto (Spazio) e scatto (Shift) · **Esc** libera il mouse.
