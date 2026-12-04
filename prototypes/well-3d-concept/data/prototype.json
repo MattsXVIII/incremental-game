@@ -3,7 +3,7 @@
   "_nota": "Valori presi dai GDD (player-controller, volcano-world, lava-e-secchiello, economia). Cambiali qui e rilancia con F5.",
   "time": { "day_seconds": 180.0, "game_days": 90 },
   "player": {
-    "walk_speed": 3.5,
+    "walk_speed": 4.5,
     "sprint_multiplier": 1.6,
     "climb_speed": 3.0,
     "load_slow_factor": 0.5,
