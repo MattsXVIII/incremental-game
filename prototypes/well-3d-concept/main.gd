@@ -92,10 +92,27 @@ func _pol(r: float, ang: float, y: float) -> Vector3:
 func _mat(c: Color, emissive: bool = false) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.albedo_color = c
+	if not emissive:  # roccia: ruvida e con grana procedurale
+		var nz := FastNoiseLite.new()
+		nz.frequency = 0.05
+		var tex := NoiseTexture2D.new()
+		tex.noise = nz
+		tex.seamless = true
+		m.albedo_texture = tex
+		m.uv1_triplanar = true
+		m.uv1_scale = Vector3(0.3, 0.3, 0.3)
+		m.roughness = 0.95
+		m.normal_enabled = true
+		var ntex := NoiseTexture2D.new()
+		ntex.noise = nz
+		ntex.seamless = true
+		ntex.as_normal_map = true
+		m.normal_texture = ntex
+		m.normal_scale = 0.6
 	if emissive:
 		m.emission_enabled = true
 		m.emission = c
-		m.emission_energy_multiplier = 1.5
+		m.emission_energy_multiplier = 3.0
 	return m
 
 
@@ -129,17 +146,36 @@ func _ang_of(k: int) -> float:
 
 func _build_world() -> void:
 	var env := Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.05, 0.02, 0.02)
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.75, 0.65, 0.6)
-	env.ambient_light_energy = 0.7
+	var sky_mat := ProceduralSkyMaterial.new()
+	sky_mat.sky_top_color = Color(0.12, 0.08, 0.2)
+	sky_mat.sky_horizon_color = Color(0.9, 0.45, 0.25)
+	sky_mat.ground_horizon_color = Color(0.5, 0.25, 0.18)
+	sky_mat.ground_bottom_color = Color(0.1, 0.05, 0.05)
+	var sky := Sky.new()
+	sky.sky_material = sky_mat
+	env.background_mode = Environment.BG_SKY
+	env.sky = sky
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_energy = 0.9
+	env.fog_enabled = true
+	env.fog_light_color = Color(0.55, 0.3, 0.22)
+	env.fog_density = 0.004
+	env.glow_enabled = true
+	env.glow_intensity = 1.2
+	env.glow_bloom = 0.15
+	env.glow_hdr_threshold = 0.9
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.ssao_enabled = true
+	env.ssao_intensity = 2.0
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
 	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-60, 30, 0)
-	sun.light_energy = 0.5
+	sun.rotation_degrees = Vector3(-50, 30, 0)
+	sun.light_energy = 1.2
+	sun.light_color = Color(1.0, 0.85, 0.7)
+	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance = 120.0
 	add_child(sun)
 
 	var ledge_colors: Array = [Color(0.45, 0.4, 0.38), Color(0.5, 0.38, 0.25), Color(0.5, 0.28, 0.22), Color(0.33, 0.2, 0.3)]
